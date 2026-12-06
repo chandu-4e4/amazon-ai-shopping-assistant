@@ -1,0 +1,25 @@
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+.n8n/
+credentials*.json
+*credential*export*.json
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pem
+*.key
+
+# Runtime data and dependencies
+node_modules/
+logs/
+*.log
+executions/
+backups/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,59 @@
+{
+  "name": "Shopping Assistant Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9e086edf-16d4-43b4-b888-b0a21097daaf",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "={{\n(() => {\n  const e = $json.execution;\n  const t = $json.trigger;\n\n  return [\n    '🚨 SHOPPING ASSISTANT ERROR',\n    '',\n    '📋 Workflow: ' + ($json.workflow?.name || 'Unknown'),\n    '❌ Failed Node: ' + (\n      e?.lastNodeExecuted || t?.error?.node?.name || 'Unknown'\n    ),\n    '🆔 Execution ID: ' + (e?.id || 'Unavailable'),\n    '⏰ Time: ' + $now.setZone('Asia/Kolkata')\n      .toFormat('dd-MM-yyyy hh:mm:ss a'),\n    '',\n    '🔧 Check n8n Executions for error details.'\n  ].join('\\n')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n})()\n}}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "29a511f2-2e56-4870-9880-f28c2ab94036",
+      "name": "Send Admin Error Alert",
+      "webhookId": "9a5094ea-01d3-4842-b86b-1a4ee2744a57"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send Admin Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "nodeGroups": [],
+  "tags": []
+}
