@@ -59,9 +59,14 @@ flowchart TD
 amazon-ai-shopping-assistant/
 ├── README.md
 ├── .gitignore
-└── workflows/
-    ├── shopping-assistant.json   # 41 nodes
-    └── error-handler.json         # 2 nodes
+├── shopping-assistant.json   # 41 nodes
+├── error-handler.json        # 2 nodes
+└── screenshots/
+    ├── workflow.png
+    ├── product-results.png
+    ├── no-products.png
+    ├── error-handler.png
+    └── error-notification.png
 ```
 
 ## Setup and run locally
@@ -159,3 +164,25 @@ These are expected outcomes, not a claim that live products or current prices ha
 4. Aligned cache lookup and save normalization, standardized the HTTP keyword and sort configuration across pages, and set HTML parse mode and disabled attribution consistently for Telegram messages. Set the main workflow timezone to Asia/Kolkata.
 
 The original working local workflows have not been modified.
+
+## Project Demonstration
+
+### 1. Complete n8n Workflow
+
+![Workflow Architecture](screenshots/workflow.png)
+
+### 2. Telegram Product Recommendations
+
+![Product Results](screenshots/product-results.png)
+
+### 3. No Products Handling
+
+![No Products Found](screenshots/no-products.png)
+
+### 4. Automatic Error Handling Workflow
+
+![Error Handler](screenshots/error-handler.png)
+
+### 5. Telegram Error Notification
+
+![Error Notification](screenshots/error-notification.png)
